@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10263e">
+  <meta name="description" content="Vaidh legal research and evidence workspace. Public demo uses fictional assessment data.">
+  <title>Vaidh — Legal research workspace</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="full-app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="Vaidh home">
+      <span class="brand-mark">V</span>
+      <span><strong>Vaidh</strong><small>LEGAL RESEARCH</small></span>
+    </a>
+    <div class="scope-note"><span class="scope-dot"></span> Public deployment · synthetic records</div>
+    <nav id="navigation" aria-label="Main navigation">
+      <button class="nav-link active" data-view="search"><span>⌕</span> Legal search</button>
+      <button class="nav-link" data-view="graph"><span>⌘</span> Graph explorer</button>
+      <button class="nav-link" data-view="reranker"><span>⇅</span> Reranker results</button>
+      <button class="nav-link" data-view="intake"><span>▤</span> Document intake &amp; OCR</button>
+      <button class="nav-link" data-view="evidence"><span>◉</span> Evidence comparison</button>
+      <button class="nav-link" data-view="meetings"><span>▦</span> Meeting model</button>
+      <button class="nav-link" data-view="reliability"><span>✓</span> Reliability</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="scope-pill">PUBLIC · NO LOGIN</div>
+      <p>All assessment data is synthetic and publicly downloadable. Do not enter real client details.</p>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="mobile-brand"><span class="brand-mark">V</span><strong>Vaidh</strong></div>
+      <div class="breadcrumbs">Workspace <span>/</span> <b id="crumb">Legal search</b></div>
+      <a class="github-link" href="Vaidh_code.zip" download>Download project ↓</a>
+      <a class="github-link" href="https://indiacode.gov.in/" target="_blank" rel="noreferrer">Source library ↗</a>
+    </header>
+    <div class="content">
+      <div id="status" class="status-banner">Loading full assessment model…</div>
+      <div id="view"></div>
+      <footer>Research aid only · Historical source text is not current-law certification · Verify every citation at source</footer>
+    </div>
+  </main>
+  <noscript>This app needs JavaScript enabled to run retrieval and model inference.</noscript>
+</body>
+</html>

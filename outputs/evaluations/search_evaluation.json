@@ -1,0 +1,200 @@
+{
+  "elapsed_seconds": 0.12290469999425113,
+  "query_count": 10,
+  "coverage": 244,
+  "word_count": 1000000,
+  "queries": [
+    {
+      "query_id": "Q01",
+      "sparse": [
+        1.0,
+        0.5
+      ],
+      "dense": [
+        1.0,
+        0.3333333333333333
+      ],
+      "hybrid": [
+        1.0,
+        0.3333333333333333
+      ],
+      "first_sparse": "sc-2438a5933b0f5db1",
+      "first_dense": "sc-26aa2adfaf277f30",
+      "first_hybrid": "sc-26aa2adfaf277f30"
+    },
+    {
+      "query_id": "Q02",
+      "sparse": [
+        1.0,
+        1.0
+      ],
+      "dense": [
+        1.0,
+        0.5
+      ],
+      "hybrid": [
+        1.0,
+        1.0
+      ],
+      "first_sparse": "sc-7e4e483983b04ca5",
+      "first_dense": "sc-26aa2adfaf277f30",
+      "first_hybrid": "sc-7e4e483983b04ca5"
+    },
+    {
+      "query_id": "Q03",
+      "sparse": [
+        1.0,
+        1.0
+      ],
+      "dense": [
+        1.0,
+        1.0
+      ],
+      "hybrid": [
+        1.0,
+        1.0
+      ],
+      "first_sparse": "sc-2438a5933b0f5db1",
+      "first_dense": "sc-2438a5933b0f5db1",
+      "first_hybrid": "sc-2438a5933b0f5db1"
+    },
+    {
+      "query_id": "Q04",
+      "sparse": [
+        1.0,
+        1.0
+      ],
+      "dense": [
+        1.0,
+        1.0
+      ],
+      "hybrid": [
+        1.0,
+        1.0
+      ],
+      "first_sparse": "sc-efbf193a24e75f12",
+      "first_dense": "sc-efbf193a24e75f12",
+      "first_hybrid": "sc-efbf193a24e75f12"
+    },
+    {
+      "query_id": "Q05",
+      "sparse": [
+        1.0,
+        0.25
+      ],
+      "dense": [
+        1.0,
+        1.0
+      ],
+      "hybrid": [
+        1.0,
+        0.5
+      ],
+      "first_sparse": "sc-d49d61fc4803b680",
+      "first_dense": "sc-4c4284c9c3e39208",
+      "first_hybrid": "sc-d49d61fc4803b680"
+    },
+    {
+      "query_id": "Q06",
+      "sparse": [
+        1.0,
+        1.0
+      ],
+      "dense": [
+        1.0,
+        1.0
+      ],
+      "hybrid": [
+        1.0,
+        1.0
+      ],
+      "first_sparse": "sc-abaf0e20b5b849c1",
+      "first_dense": "sc-abaf0e20b5b849c1",
+      "first_hybrid": "sc-abaf0e20b5b849c1"
+    },
+    {
+      "query_id": "Q07",
+      "sparse": [
+        1.0,
+        1.0
+      ],
+      "dense": [
+        1.0,
+        1.0
+      ],
+      "hybrid": [
+        1.0,
+        1.0
+      ],
+      "first_sparse": "sc-8fcec41b4f558d04",
+      "first_dense": "sc-8fcec41b4f558d04",
+      "first_hybrid": "sc-8fcec41b4f558d04"
+    },
+    {
+      "query_id": "Q08",
+      "sparse": [
+        1.0,
+        1.0
+      ],
+      "dense": [
+        1.0,
+        1.0
+      ],
+      "hybrid": [
+        1.0,
+        1.0
+      ],
+      "first_sparse": "sc-cda23a965265eca6",
+      "first_dense": "sc-cda23a965265eca6",
+      "first_hybrid": "sc-cda23a965265eca6"
+    },
+    {
+      "query_id": "Q09",
+      "sparse": [
+        1.0,
+        1.0
+      ],
+      "dense": [
+        1.0,
+        1.0
+      ],
+      "hybrid": [
+        1.0,
+        1.0
+      ],
+      "first_sparse": "statute-contract-extract",
+      "first_dense": "statute-contract-extract",
+      "first_hybrid": "statute-contract-extract"
+    },
+    {
+      "query_id": "Q10",
+      "sparse": [
+        0.5,
+        0.5
+      ],
+      "dense": [
+        0.5,
+        0.5
+      ],
+      "hybrid": [
+        0.5,
+        1.0
+      ],
+      "first_sparse": "sc-cda23a965265eca6",
+      "first_dense": "sc-d23901aaee6e01cd",
+      "first_hybrid": "sc-ab2a746e4d3deaf9"
+    }
+  ],
+  "sparse_average": [
+    0.95,
+    0.825
+  ],
+  "dense_average": [
+    0.95,
+    0.8333333333333334
+  ],
+  "hybrid_average": [
+    0.95,
+    0.8833333333333334
+  ]
+}

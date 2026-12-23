@@ -1,0 +1,1 @@
+{"baseline_validation_mrr": 0.6666666666666666, "ablation_validation_mrr": 0.6666666666666666, "preferred": "baseline_2000", "train_rows": 50, "validation_rows": 18, "ablation": "max_features 2000 -> 500"}
