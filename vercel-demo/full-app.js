@@ -412,23 +412,6 @@ function table(headers,rows) {
   return `<div class="table-wrap"><table><thead><tr>${headers.map(x=>`<th>${h(x)}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${h(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
-async function loadData() {
-  const names=["documents","queries","references","reranker-evaluation","reranker-model","reranker-pairs","reranker-training","meeting-model","meetings","meeting-labels","meeting-evaluation","sources","claims","claim-evaluation","manifest"];
-  const values=await Promise.all(names.map(name=>fetch(assetPath(`/public/${name}.json`)).then(response=>{if(!response.ok)throw new Error(`${name}: HTTP ${response.status}`);return response.json();})));
-  const data=Object.fromEntries(names.map((name,index)=>[name,values[index]]));
-  app.docs=data.documents;app.queries=data.queries;app.refs=data.references;app.reranker=data["reranker-evaluation"];
-  app.rerankerModel=data["reranker-model"];app.pairs=data["reranker-pairs"];app.training=data["reranker-training"];
-  app.meetingModel=data["meeting-model"];app.meetings=data.meetings;app.meetingLabels=data["meeting-labels"];
-  app.meetingEvaluation=data["meeting-evaluation"];
-  app.sources=data.sources.map(source=>({...source,source_file:assetPath(source.source_file),image:assetPath(source.image)}));
-  app.claims=data.claims;
-  app.claimEvaluation=data["claim-evaluation"];app.manifest=data.manifest;
-  app.rerankerModel.index=new Map(app.rerankerModel.vectorizer.map((term,index)=>[term,index]));
-  app.meetingModel.featureIndex=new Map(app.meetingModel.features.map((term,index)=>[term,index]));
-  app.meetingModel.context_chars=350;
-  status(`Full assessment data loaded · ${app.manifest.public_corpus_records} cases · all synthetic input files are public`);
-}
-
 function bind() {
   $("#searchBtn")?.addEventListener("click",()=>runSearch($("#question").value,{court:$("#court").value,type:$("#type").value,date:$("#date").value}));
   $("#question")?.addEventListener("keydown",event=>{if(event.key==="Enter")$("#searchBtn").click();});
@@ -604,7 +587,7 @@ async function start() {
   try {
     const names=["documents","queries","references","reranker-evaluation","reranker-model","reranker-pairs","reranker-training","meeting-model","meetings","meeting-labels","meeting-evaluation","sources","claims","claim-evaluation","manifest"];
     const data=await Promise.all(names.map(async name=>{
-      const response=await fetch(`/public/${name}.json`);
+      const response=await fetch(assetPath(`/public/${name}.json`));
       if(!response.ok)throw new Error(`${name}: HTTP ${response.status}`);
       return response.json();
     }));
@@ -612,7 +595,9 @@ async function start() {
     Object.assign(app,{docs:map.documents,queries:map.queries,refs:map.references,reranker:map["reranker-evaluation"],
       rerankerModel:map["reranker-model"],pairs:map["reranker-pairs"],training:map["reranker-training"],
       meetingModel:map["meeting-model"],meetings:map.meetings,meetingLabels:map["meeting-labels"],
-      meetingEvaluation:map["meeting-evaluation"],sources:map.sources,claims:map.claims,
+      meetingEvaluation:map["meeting-evaluation"],
+      sources:map.sources.map(source=>({...source,source_file:assetPath(source.source_file),image:assetPath(source.image)})),
+      claims:map.claims,
       claimEvaluation:map["claim-evaluation"],manifest:map.manifest});
     app.rerankerModel.index=new Map(app.rerankerModel.vectorizer.map((term,index)=>[term,index]));
     app.meetingModel.featureIndex=new Map(app.meetingModel.features.map((term,index)=>[term,index]));
